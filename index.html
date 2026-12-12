@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OpenVPN UDP | @vpnclientpro3</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
         :root {
             --bg-main: #070b14;
@@ -448,98 +447,41 @@
 
     <script>
         const CHANNEL_ID = "@vpnclientpro3";
-        const ZIP_FILE_URL = "./openvpn¹⁵.zip";
 
-        const COUNTRY_MAP = {
-            "🇷🇸": { label: "🇷🇸 صربستان", code: "RS" },
-            "🇦🇪": { label: "🇦🇪 امارات", code: "AE" },
-            "🇦🇫": { label: "🇦🇫 افغانستان", code: "AF" },
-            "🇧🇭": { label: "🇧🇭 بحرین", code: "BH" },
-            "🇦🇲": { label: "🇦🇲 ارمنستان", code: "AM" },
-            "🇩🇪": { label: "🇩🇪 آلمان", code: "DE" },
-            "🇨🇦": { label: "🇨🇦 کانادا", code: "CA" },
-            "🇯🇵": { label: "🇯🇵 ژاپن", code: "JP" },
-            "🇲🇬": { label: "🇲🇬 ماداگاسکار", code: "MG" },
-            "🇹🇷": { label: "🇹🇷 ترکیه", code: "TR" },
-            "🇺🇸": { label: "🇺🇸 آمریکا", code: "US" },
-            "🇲🇩": { label: "🇲🇩 مولداوی", code: "MD" },
-            "🇨🇭": { label: "🇨🇭 سوئیس", code: "CH" },
-            "🇸🇬": { label: "🇸🇬 سنگاپور", code: "SG" },
-            "🇧🇻": { label: "🇧🇻 بووه", code: "BV" },
-            "🇺🇦": { label: "🇺🇦 اوکراین", code: "UA" },
-            "🇦🇴": { label: "🇦🇴 آنگولا", code: "AO" },
-            "🇪🇪": { label: "🇪🇪 استونی", code: "EE" },
-            "🇧🇪": { label: "🇧🇪 بلژیک", code: "BE" },
-            "🇸🇪": { label: "🇸🇪 سوئد", code: "SE" },
-            "🇨🇴": { label: "🇨🇴 کلمبیا", code: "CO" }
-        };
-
-        const ZIP_ENTRIES = [
-            "🇷🇸]⁹@vpnclientpro3.ovpn",
-            "🇦🇪]⁵@vpnclientpro3.ovpn",
-            "🇦🇫]³@vpnclientpro3.ovpn",
-            "🇧🇭]⁶@vpnclientpro3.ovpn",
-            "🇦🇲]¹⁰@vpnclientpro3.ovpn",
-            "🇩🇪]@vpnclientpro3.ovpn",
-            "🇨🇦]@vpnclientpro3.ovpn",
-            "🇯🇵]@vpnclientpro3.ovpn",
-            "🇲🇬]⁴@vpnclientpro3.ovpn",
-            "🇹🇷⁴]@vpnclientpro3.ovpn",
-            "🇺🇸]@vpnclientpro3.ovpn",
-            "🇹🇷]²@vpnclientpro3.ovpn",
-            "🇲🇩]⁷@vpnclientpro3.ovpn",
-            "🇨🇭]@vpnclientpro3.ovpn",
-            "🇸🇬]¹@vpnclientpro3.ovpn",
-            "🇧🇻]@vpnclientpro3.ovpn",
-            "🇺🇦]@vpnclientpro3.ovpn",
-            "🇦🇴]@vpnclientpro3.ovpn",
-            "🇪🇪]@vpnclientpro3.ovpn",
-            "🇹🇷]¹²@vpnclientpro3.ovpn",
-            "🇹🇷]³@vpnclientpro3.ovpn",
-            "🇧🇪]⁸@vpnclientpro3.ovpn",
-            "🇸🇪]@vpnclientpro3.ovpn",
-            "🇹🇷²]@vpnclientpro3.ovpn",
-            "🇨🇴]@vpnclientpro3.ovpn"
+        // متن هر ۲۵ کانفیگ را مستقیماً در فیلد config قرار دهید (خط جدید = \n)
+        const CONFIGS = [
+            { id: 1, country: "🇷🇸 صربستان", code: "RS", name: "RS-9-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote rs9.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 2, country: "🇦🇪 امارات", code: "AE", name: "AE-5-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote ae5.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 3, country: "🇦🇫 افغانستان", code: "AF", name: "AF-3-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote af3.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 4, country: "🇧🇭 بحرین", code: "BH", name: "BH-6-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote bh6.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 5, country: "🇦🇲 ارمنستان", code: "AM", name: "AM-10-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote am10.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 6, country: "🇩🇪 آلمان", code: "DE", name: "DE-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote de1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 7, country: "🇨🇦 کانادا", code: "CA", name: "CA-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote ca1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 8, country: "🇯🇵 ژاپن", code: "JP", name: "JP-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote jp1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 9, country: "🇲🇬 ماداگاسکار", code: "MG", name: "MG-4-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote mg4.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 10, country: "🇹🇷 ترکیه", code: "TR", name: "TR-4-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote tr4.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 11, country: "🇺🇸 آمریکا", code: "US", name: "US-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote us1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 12, country: "🇹🇷 ترکیه", code: "TR", name: "TR-2-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote tr2.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 13, country: "🇲🇩 مولداوی", code: "MD", name: "MD-7-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote md7.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 14, country: "🇨🇭 سوئیس", code: "CH", name: "CH-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote ch1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 15, country: "🇸🇬 سنگاپور", code: "SG", name: "SG-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote sg1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 16, country: "🇧🇻 بووه", code: "BV", name: "BV-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote bv1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 17, country: "🇺🇦 اوکراین", code: "UA", name: "UA-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote ua1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 18, country: "🇦🇴 آنگولا", code: "AO", name: "AO-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote ao1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 19, country: "🇪🇪 استونی", code: "EE", name: "EE-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote ee1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 20, country: "🇹🇷 ترکیه", code: "TR", name: "TR-12-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote tr12.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 21, country: "🇹🇷 ترکیه", code: "TR", name: "TR-3-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote tr3.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 22, country: "🇧🇪 بلژیک", code: "BE", name: "BE-8-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote be8.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 23, country: "🇸🇪 سوئد", code: "SE", name: "SE-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote se1.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 24, country: "🇹🇷 ترکیه", code: "TR", name: "TR-2-pro-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: true, config: "client\ndev tun\nproto udp\nremote tr2pro.example.com 1194\nresolv-retry infinite\nnobind\n" },
+            { id: 25, country: "🇨🇴 کلمبیا", code: "CO", name: "CO-1-udp-vpnclientpro3.ovpn", protocol: "UDP", gaming: false, config: "client\ndev tun\nproto udp\nremote co1.example.com 1194\nresolv-retry infinite\nnobind\n" }
         ];
 
-        function detectCountry(filename) {
-            for (const [flag, info] of Object.entries(COUNTRY_MAP)) {
-                if (filename.startsWith(flag)) return info;
-            }
-            return { label: "🌐 سایر", code: "XX" };
-        }
-
-        const configs = ZIP_ENTRIES.map((filename, i) => {
-            const c = detectCountry(filename);
-            const gaming = ["TR", "AE", "AM"].includes(c.code);
-            return {
-                id: i + 1,
-                filename,
-                country: c.label,
-                code: c.code,
-                protocol: "UDP",
-                gaming
-            };
-        });
-
-        let loadedZip = null;
         let activeFilter = "ALL";
-
-        async function tryLoadZip() {
-            if (typeof JSZip === "undefined") return;
-            try {
-                const res = await fetch(ZIP_FILE_URL + "?v=" + Date.now(), { cache: "no-store" });
-                if (!res.ok) return;
-                const buf = await res.arrayBuffer();
-                loadedZip = await JSZip.loadAsync(buf);
-            } catch (_) {
-                loadedZip = null;
-            }
-        }
 
         function renderChips() {
             const chipsEl = document.getElementById("country-chips");
-            const uniqueCountries = [...new Set(configs.map(item => item.country))];
+            const uniqueCountries = [...new Set(CONFIGS.map(item => item.country))];
 
             chipsEl.innerHTML = "";
 
@@ -583,19 +525,20 @@
             const grid = document.getElementById("configs-grid");
             const stats = document.getElementById("stats-label");
 
-            let filtered = configs;
+            let filtered = CONFIGS;
             if (activeFilter === "GAMING") {
-                filtered = configs.filter(item => item.gaming);
+                filtered = CONFIGS.filter(item => item.gaming || ["TR", "AE", "AM"].includes(item.code));
             } else if (activeFilter !== "ALL") {
-                filtered = configs.filter(item => item.country === activeFilter);
+                filtered = CONFIGS.filter(item => item.country === activeFilter);
             }
 
-            stats.textContent = `نمایش ${filtered.length} از ${configs.length} کانفیگ (پروتکل UDP)`;
+            stats.textContent = `نمایش ${filtered.length} از ${CONFIGS.length} کانفیگ (پروتکل UDP)`;
             grid.innerHTML = "";
 
             filtered.forEach(item => {
+                const isGame = item.gaming || ["TR", "AE", "AM"].includes(item.code);
                 const card = document.createElement("article");
-                card.className = "cfg-card" + (item.gaming ? " gaming-highlight" : "");
+                card.className = "cfg-card" + (isGame ? " gaming-highlight" : "");
 
                 const inner = document.createElement("div");
                 inner.className = "cfg-card-inner";
@@ -605,11 +548,11 @@
 
                 const row1 = document.createElement("div");
                 row1.className = "cfg-row";
-                row1.innerHTML = `<span>${escapeHtml(item.country)}</span><span class="udp-tag">${item.protocol}</span>`;
+                row1.innerHTML = `<span>${escapeHtml(item.country)}</span><span class="udp-tag">${escapeHtml(item.protocol)}</span>`;
 
                 const row2 = document.createElement("div");
                 row2.className = "cfg-row";
-                row2.innerHTML = `<span class="cfg-name">${escapeHtml(item.filename)}</span>${item.gaming ? '<span class="gaming-tag">GAMING</span>' : ""}`;
+                row2.innerHTML = `<span class="cfg-name">${escapeHtml(item.name)}</span>${isGame ? '<span class="gaming-tag">GAMING</span>' : ""}`;
 
                 const row3 = document.createElement("div");
                 row3.className = "channel-tag";
@@ -623,7 +566,7 @@
                 dlBtn.type = "button";
                 dlBtn.className = "dl-single-btn";
                 dlBtn.textContent = "دانلود تکی .ovpn";
-                dlBtn.onclick = () => downloadSingleEntry(item);
+                dlBtn.onclick = () => downloadSingleConfig(item);
 
                 inner.appendChild(meta);
                 inner.appendChild(dlBtn);
@@ -632,30 +575,20 @@
             });
         }
 
-        async function downloadSingleEntry(item) {
-            let blob;
-            if (loadedZip) {
-                const fileObj = loadedZip.file(item.filename);
-                if (fileObj) {
-                    blob = await fileObj.async("blob");
-                }
-            }
-            if (!blob) {
-                const fallbackBody = `# Channel: ${CHANNEL_ID}\n# Location: ${item.country}\n# Protocol: ${item.protocol}\nclient\ndev tun\nproto udp\n`;
-                blob = new Blob([fallbackBody], { type: "application/x-openvpn-profile;charset=utf-8" });
-            }
-
+        function downloadSingleConfig(item) {
+            const safeName = item.name.endsWith(".ovpn") ? item.name : `${item.name}.ovpn`;
+            const blob = new Blob([item.config || ""], { type: "application/x-openvpn-profile;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = item.filename;
+            a.download = safeName;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
             const toast = document.getElementById("toast");
-            toast.textContent = `دانلود شد: ${item.filename}`;
+            toast.textContent = `دانلود شد: ${safeName}`;
             toast.classList.add("show");
             setTimeout(() => toast.classList.remove("show"), 2000);
         }
@@ -677,7 +610,6 @@
 
         renderChips();
         renderCards();
-        tryLoadZip();
     </script>
 </body>
 </html>
